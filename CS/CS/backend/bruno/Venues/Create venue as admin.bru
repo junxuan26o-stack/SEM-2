@@ -1,0 +1,22 @@
+meta {
+  name: Create venue as admin
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/venues
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "name": "Admin Test Venue",
+    "address": "3 Test Street",
+    "city": "George Town",
+    "capacity": 10
+  }
+}

@@ -8,6 +8,10 @@ put {
   url: {{baseUrl}}/events/{{eventId}}
 }
 
+auth:bearer {
+  token: {{adminToken}}
+}
+
 body:json {
   {
     "title": "Updated Sample Event",

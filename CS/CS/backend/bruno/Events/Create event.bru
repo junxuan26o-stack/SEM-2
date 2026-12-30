@@ -8,6 +8,10 @@ post {
   url: {{baseUrl}}/events
 }
 
+auth:bearer {
+  token: {{adminToken}}
+}
+
 body:json {
   {
     "title": "Sample Event",

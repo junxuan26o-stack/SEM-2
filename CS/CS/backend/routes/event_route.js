@@ -1,5 +1,7 @@
 const express = require("express");
 const router = express.Router();
+const auth = require("../middlewares/auth");
+const admin = require("../middlewares/admin");
 const {
   allEvents,
   getEventById,
@@ -10,8 +12,8 @@ const {
 
 router.get("/", allEvents);
 router.get("/:id", getEventById);
-router.post("/", createEvent);
-router.put("/:id", updateEvent);
-router.delete("/:id", deleteEvent);
+router.post("/", auth, admin, createEvent);
+router.put("/:id", auth, admin, updateEvent);
+router.delete("/:id", auth, admin, deleteEvent);
 
 module.exports = router;
