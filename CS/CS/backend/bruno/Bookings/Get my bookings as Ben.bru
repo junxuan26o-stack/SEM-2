@@ -1,0 +1,13 @@
+meta {
+  name: Get my bookings as Ben
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/bookings
+}
+
+auth:bearer {
+  token: {{benToken}}
+}

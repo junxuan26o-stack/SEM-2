@@ -1,0 +1,13 @@
+meta {
+  name: Get booking as Aisha
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/bookings/{{bookingId}}
+}
+
+auth:bearer {
+  token: {{userToken}}
+}

@@ -1,0 +1,13 @@
+meta {
+  name: Get another user's booking
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/bookings/{{bookingId}}
+}
+
+auth:bearer {
+  token: {{userToken}}
+}

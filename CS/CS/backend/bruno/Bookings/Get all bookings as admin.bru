@@ -1,0 +1,13 @@
+meta {
+  name: Get all bookings as admin
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/bookings
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}

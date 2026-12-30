@@ -1,0 +1,19 @@
+meta {
+  name: Update booking tickets
+  type: http
+  seq: 7
+}
+
+put {
+  url: {{baseUrl}}/bookings/{{bookingId}}
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+body:json {
+  {
+    "tickets": 3
+  }
+}

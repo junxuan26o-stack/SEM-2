@@ -2,6 +2,7 @@ const mongoose = require("mongoose");
 const Venue = require("./models/Venue");
 const Event = require("./models/Event");
 const User = require("./models/User");
+const Booking = require("./models/Booking");
 require("dotenv").config();
 
 // Sample data. Every run clears the old data first.
@@ -59,6 +60,17 @@ const users = [
   { name: "Ben Tan", email: "ben@example.com", password: "password123", role: "user" },
 ];
 
+const bookings = [
+  { user: "aisha@example.com", event: "Year-End Indie Night", tickets: 2 },
+  { user: "aisha@example.com", event: "JavaScript Penang Meetup", tickets: 1 },
+  { user: "aisha@example.com", event: "Chinese New Year Gala", tickets: 4 },
+  { user: "aisha@example.com", event: "Nyonya Cooking Class", tickets: 2 },
+  { user: "ben@example.com", event: "Hawker Food Fair", tickets: 3 },
+  { user: "ben@example.com", event: "JavaScript Penang Meetup", tickets: 1 },
+  { user: "ben@example.com", event: "Hill Run 10K", tickets: 1 },
+  { user: "ben@example.com", event: "Mainland Music Festival", tickets: 2 },
+];
+
 // PASTE 1: new data goes above this line
 
 mongoose
@@ -87,6 +99,22 @@ console.log(`Seeded ${newEvents.length} events`);
 await User.deleteMany({});
 const newUsers = await User.create(users);
 console.log(`Seeded ${newUsers.length} users`);
+
+// Day 4 - Bookings
+await Booking.deleteMany({});
+const bookingRecords = bookings.map((booking) => {
+  const user = newUsers.find((newUser) => newUser.email === booking.user);
+  if (!user) {
+    throw new Error(`User not found for booking: ${booking.user}`);
+  }
+  const event = newEvents.find((newEvent) => newEvent.title === booking.event);
+  if (!event) {
+    throw new Error(`Event not found for booking: ${booking.event}`);
+  }
+  return { ...booking, user: user._id, event: event._id };
+});
+const newBookings = await Booking.insertMany(bookingRecords);
+console.log(`Seeded ${newBookings.length} bookings`);
 
 // PASTE 2: new steps go above this line
 process.exit(0);

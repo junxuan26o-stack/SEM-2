@@ -1,0 +1,24 @@
+meta {
+  name: Create booking as Aisha
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/bookings
+}
+
+auth:bearer {
+  token: {{userToken}}
+}
+
+body:json {
+  {
+    "event": "{{eventId}}",
+    "tickets": 2
+  }
+}
+
+script:post-response {
+  bru.setVar("bookingId", res.body._id)
+}

@@ -1,0 +1,13 @@
+meta {
+  name: Delete booking
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}/bookings/{{bookingId}}
+}
+
+auth:bearer {
+  token: {{userToken}}
+}

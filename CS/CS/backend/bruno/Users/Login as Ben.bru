@@ -1,0 +1,20 @@
+meta {
+  name: Login as Ben
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/user/login
+}
+
+body:json {
+  {
+    "email": "ben@example.com",
+    "password": "password123"
+  }
+}
+
+script:post-response {
+  bru.setVar("benToken", res.body.token)
+}
